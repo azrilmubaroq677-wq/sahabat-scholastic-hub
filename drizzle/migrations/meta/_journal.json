@@ -8,6 +8,13 @@
       "when": 1796822914945,
       "tag": "0000_siakad_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796866276062,
+      "tag": "0001_attendance_checkin_and_teacher_access",
+      "breakpoints": true
     }
   ]
 }

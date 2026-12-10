@@ -14,8 +14,12 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedGuruRouteImport } from './routes/_authenticated/guru'
+import { Route as AuthenticatedKartuSiswaRouteImport } from './routes/_authenticated/kartu-siswa'
 import { Route as AuthenticatedKelasRouteImport } from './routes/_authenticated/kelas'
 import { Route as AuthenticatedMataPelajaranRouteImport } from './routes/_authenticated/mata-pelajaran'
+import { Route as AuthenticatedPresensiRouteImport } from './routes/_authenticated/presensi'
+import { Route as AuthenticatedRekapPresensiRouteImport } from './routes/_authenticated/rekap-presensi'
+import { Route as AuthenticatedScanPresensiRouteImport } from './routes/_authenticated/scan-presensi'
 import { Route as AuthenticatedSiswaRouteImport } from './routes/_authenticated/siswa'
 import { Route as AuthenticatedTahunAjaranRouteImport } from './routes/_authenticated/tahun-ajaran'
 
@@ -43,6 +47,11 @@ const AuthenticatedGuruRoute = AuthenticatedGuruRouteImport.update({
   path: '/guru',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedKartuSiswaRoute = AuthenticatedKartuSiswaRouteImport.update({
+  id: '/kartu-siswa',
+  path: '/kartu-siswa',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedKelasRoute = AuthenticatedKelasRouteImport.update({
   id: '/kelas',
   path: '/kelas',
@@ -52,6 +61,23 @@ const AuthenticatedMataPelajaranRoute =
   AuthenticatedMataPelajaranRouteImport.update({
     id: '/mata-pelajaran',
     path: '/mata-pelajaran',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedPresensiRoute = AuthenticatedPresensiRouteImport.update({
+  id: '/presensi',
+  path: '/presensi',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedRekapPresensiRoute =
+  AuthenticatedRekapPresensiRouteImport.update({
+    id: '/rekap-presensi',
+    path: '/rekap-presensi',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedScanPresensiRoute =
+  AuthenticatedScanPresensiRouteImport.update({
+    id: '/scan-presensi',
+    path: '/scan-presensi',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedSiswaRoute = AuthenticatedSiswaRouteImport.update({
@@ -71,8 +97,12 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/guru': typeof AuthenticatedGuruRoute
+  '/kartu-siswa': typeof AuthenticatedKartuSiswaRoute
   '/kelas': typeof AuthenticatedKelasRoute
   '/mata-pelajaran': typeof AuthenticatedMataPelajaranRoute
+  '/presensi': typeof AuthenticatedPresensiRoute
+  '/rekap-presensi': typeof AuthenticatedRekapPresensiRoute
+  '/scan-presensi': typeof AuthenticatedScanPresensiRoute
   '/siswa': typeof AuthenticatedSiswaRoute
   '/tahun-ajaran': typeof AuthenticatedTahunAjaranRoute
 }
@@ -81,8 +111,12 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/guru': typeof AuthenticatedGuruRoute
+  '/kartu-siswa': typeof AuthenticatedKartuSiswaRoute
   '/kelas': typeof AuthenticatedKelasRoute
   '/mata-pelajaran': typeof AuthenticatedMataPelajaranRoute
+  '/presensi': typeof AuthenticatedPresensiRoute
+  '/rekap-presensi': typeof AuthenticatedRekapPresensiRoute
+  '/scan-presensi': typeof AuthenticatedScanPresensiRoute
   '/siswa': typeof AuthenticatedSiswaRoute
   '/tahun-ajaran': typeof AuthenticatedTahunAjaranRoute
 }
@@ -93,8 +127,12 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/guru': typeof AuthenticatedGuruRoute
+  '/_authenticated/kartu-siswa': typeof AuthenticatedKartuSiswaRoute
   '/_authenticated/kelas': typeof AuthenticatedKelasRoute
   '/_authenticated/mata-pelajaran': typeof AuthenticatedMataPelajaranRoute
+  '/_authenticated/presensi': typeof AuthenticatedPresensiRoute
+  '/_authenticated/rekap-presensi': typeof AuthenticatedRekapPresensiRoute
+  '/_authenticated/scan-presensi': typeof AuthenticatedScanPresensiRoute
   '/_authenticated/siswa': typeof AuthenticatedSiswaRoute
   '/_authenticated/tahun-ajaran': typeof AuthenticatedTahunAjaranRoute
 }
@@ -105,8 +143,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/guru'
+    | '/kartu-siswa'
     | '/kelas'
     | '/mata-pelajaran'
+    | '/presensi'
+    | '/rekap-presensi'
+    | '/scan-presensi'
     | '/siswa'
     | '/tahun-ajaran'
   fileRoutesByTo: FileRoutesByTo
@@ -115,8 +157,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/guru'
+    | '/kartu-siswa'
     | '/kelas'
     | '/mata-pelajaran'
+    | '/presensi'
+    | '/rekap-presensi'
+    | '/scan-presensi'
     | '/siswa'
     | '/tahun-ajaran'
   id:
@@ -126,8 +172,12 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/dashboard'
     | '/_authenticated/guru'
+    | '/_authenticated/kartu-siswa'
     | '/_authenticated/kelas'
     | '/_authenticated/mata-pelajaran'
+    | '/_authenticated/presensi'
+    | '/_authenticated/rekap-presensi'
+    | '/_authenticated/scan-presensi'
     | '/_authenticated/siswa'
     | '/_authenticated/tahun-ajaran'
   fileRoutesById: FileRoutesById
@@ -175,6 +225,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGuruRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/kartu-siswa': {
+      id: '/_authenticated/kartu-siswa'
+      path: '/kartu-siswa'
+      fullPath: '/kartu-siswa'
+      preLoaderRoute: typeof AuthenticatedKartuSiswaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/kelas': {
       id: '/_authenticated/kelas'
       path: '/kelas'
@@ -187,6 +244,27 @@ declare module '@tanstack/react-router' {
       path: '/mata-pelajaran'
       fullPath: '/mata-pelajaran'
       preLoaderRoute: typeof AuthenticatedMataPelajaranRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/presensi': {
+      id: '/_authenticated/presensi'
+      path: '/presensi'
+      fullPath: '/presensi'
+      preLoaderRoute: typeof AuthenticatedPresensiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/rekap-presensi': {
+      id: '/_authenticated/rekap-presensi'
+      path: '/rekap-presensi'
+      fullPath: '/rekap-presensi'
+      preLoaderRoute: typeof AuthenticatedRekapPresensiRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/scan-presensi': {
+      id: '/_authenticated/scan-presensi'
+      path: '/scan-presensi'
+      fullPath: '/scan-presensi'
+      preLoaderRoute: typeof AuthenticatedScanPresensiRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/siswa': {
@@ -209,8 +287,12 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedGuruRoute: typeof AuthenticatedGuruRoute
+  AuthenticatedKartuSiswaRoute: typeof AuthenticatedKartuSiswaRoute
   AuthenticatedKelasRoute: typeof AuthenticatedKelasRoute
   AuthenticatedMataPelajaranRoute: typeof AuthenticatedMataPelajaranRoute
+  AuthenticatedPresensiRoute: typeof AuthenticatedPresensiRoute
+  AuthenticatedRekapPresensiRoute: typeof AuthenticatedRekapPresensiRoute
+  AuthenticatedScanPresensiRoute: typeof AuthenticatedScanPresensiRoute
   AuthenticatedSiswaRoute: typeof AuthenticatedSiswaRoute
   AuthenticatedTahunAjaranRoute: typeof AuthenticatedTahunAjaranRoute
 }
@@ -218,8 +300,12 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedGuruRoute: AuthenticatedGuruRoute,
+  AuthenticatedKartuSiswaRoute: AuthenticatedKartuSiswaRoute,
   AuthenticatedKelasRoute: AuthenticatedKelasRoute,
   AuthenticatedMataPelajaranRoute: AuthenticatedMataPelajaranRoute,
+  AuthenticatedPresensiRoute: AuthenticatedPresensiRoute,
+  AuthenticatedRekapPresensiRoute: AuthenticatedRekapPresensiRoute,
+  AuthenticatedScanPresensiRoute: AuthenticatedScanPresensiRoute,
   AuthenticatedSiswaRoute: AuthenticatedSiswaRoute,
   AuthenticatedTahunAjaranRoute: AuthenticatedTahunAjaranRoute,
 }

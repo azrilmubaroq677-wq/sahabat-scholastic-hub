@@ -43,7 +43,7 @@ function Layout() {
       <div className="flex min-h-screen w-full">
         <AppSidebar role={me.data.role} />
         <div className="flex min-w-0 flex-1 flex-col">
-          <header className="sticky top-0 z-10 flex h-16 items-center gap-3 border-b bg-card/90 px-4 backdrop-blur">
+          <header className="sticky top-0 z-10 flex print:hidden h-16 items-center gap-3 border-b bg-card/90 px-4 backdrop-blur">
             <SidebarTrigger />
             <div className="flex-1" />
             <div className="flex min-w-0 items-center gap-3">
@@ -59,7 +59,7 @@ function Layout() {
               </Button>
             </div>
           </header>
-          <main className="flex-1 p-4 md:p-8">
+          <main className="flex-1 p-4 md:p-8 print:p-0">
             <Outlet />
           </main>
         </div>

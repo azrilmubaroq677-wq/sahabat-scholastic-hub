@@ -47,21 +47,30 @@ export type Database = {
       }
       attendance: {
         Row: {
+          check_in_at: string | null
           date: string
           id: string
+          method: string
+          recorded_by: string | null
           status: string
           student_id: string
         }
         ComputedFields: never
         Insert: {
+          check_in_at?: string | null
           date: string
           id?: string
+          method?: string
+          recorded_by?: string | null
           status?: string
           student_id: string
         }
         Update: {
+          check_in_at?: string | null
           date?: string
           id?: string
+          method?: string
+          recorded_by?: string | null
           status?: string
           student_id?: string
         }

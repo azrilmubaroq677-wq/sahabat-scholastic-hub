@@ -316,7 +316,7 @@ function FieldInput({ f, value }: { f: Field; value: unknown }) {
   if (f.type === "select")
     return (
       <div className="space-y-2">{label}
-        <Select name={f.name} defaultValue={value ? String(value) : f.required ? undefined : NONE} required={!!f.required}>
+        <Select name={f.name} {...(value ? { defaultValue: String(value) } : f.required ? {} : { defaultValue: NONE })} required={!!f.required}>
           <SelectTrigger id={id} className="w-full"><SelectValue placeholder={`Pilih ${f.label.toLowerCase()}`} /></SelectTrigger>
           <SelectContent>
             {!f.required && <SelectItem value={NONE}>— Tidak ada —</SelectItem>}
