@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep timetable conflict detection and simple draft allocation in a shared browser-safe module, with database unique indexes enforcing class, teacher, and normalized room slots per academic period; concurrent edits must not bypass conflicts.
+- Load timetable data through route query options and enforce admin writes and personal timetable reads with database RLS; UI visibility is not authorization.

@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ClipboardCheck, IdCard, QrCode, BarChart3, BookOpen, CalendarRange, GraduationCap, LayoutDashboard, School, UserSquare2, Users } from "lucide-react";
+import { ClipboardCheck, IdCard, QrCode, BarChart3, BookOpen, CalendarDays, CalendarRange, GraduationCap, LayoutDashboard, School, UserSquare2, Users } from "lucide-react";
 import {
   Sidebar, SidebarContent, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader,
   SidebarMenu, SidebarMenuButton, SidebarMenuItem, useSidebar,
@@ -50,6 +50,13 @@ export function AppSidebar({ role }: { role: AppRole }) {
                 <SidebarMenuButton asChild isActive={path === "/dashboard"} tooltip="Dashboard">
                   <Link to="/dashboard" onClick={() => setOpenMobile(false)}>
                     <LayoutDashboard /> <span>Dashboard</span>
+                  </Link>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton asChild isActive={path === "/jadwal"} tooltip="Jadwal Pelajaran">
+                  <Link to="/jadwal" onClick={() => setOpenMobile(false)}>
+                    <CalendarDays /> <span>Jadwal Pelajaran</span>
                   </Link>
                 </SidebarMenuButton>
               </SidebarMenuItem>

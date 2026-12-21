@@ -127,6 +127,72 @@ export type Database = {
           },
         ]
       }
+      lesson_schedules: {
+        Row: {
+          academic_year_id: string
+          class_id: string
+          created_at: string
+          day: number
+          id: string
+          period: number
+          room: string
+          subject_id: string
+          teacher_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          academic_year_id: string
+          class_id: string
+          created_at?: string
+          day: number
+          id?: string
+          period: number
+          room: string
+          subject_id: string
+          teacher_id: string
+        }
+        Update: {
+          academic_year_id?: string
+          class_id?: string
+          created_at?: string
+          day?: number
+          id?: string
+          period?: number
+          room?: string
+          subject_id?: string
+          teacher_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lesson_schedules_academic_year_id_fkey"
+            columns: ["academic_year_id"]
+            isOneToOne: false
+            referencedRelation: "academic_years"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lesson_schedules_class_id_fkey"
+            columns: ["class_id"]
+            isOneToOne: false
+            referencedRelation: "classes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lesson_schedules_subject_id_fkey"
+            columns: ["subject_id"]
+            isOneToOne: false
+            referencedRelation: "subjects"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "lesson_schedules_teacher_id_fkey"
+            columns: ["teacher_id"]
+            isOneToOne: false
+            referencedRelation: "teachers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       profiles: {
         Row: {
           created_at: string

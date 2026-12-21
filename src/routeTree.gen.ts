@@ -14,6 +14,7 @@ import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedGuruRouteImport } from './routes/_authenticated/guru'
+import { Route as AuthenticatedJadwalRouteImport } from './routes/_authenticated/jadwal'
 import { Route as AuthenticatedKartuSiswaRouteImport } from './routes/_authenticated/kartu-siswa'
 import { Route as AuthenticatedKelasRouteImport } from './routes/_authenticated/kelas'
 import { Route as AuthenticatedMataPelajaranRouteImport } from './routes/_authenticated/mata-pelajaran'
@@ -45,6 +46,11 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
 const AuthenticatedGuruRoute = AuthenticatedGuruRouteImport.update({
   id: '/guru',
   path: '/guru',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedJadwalRoute = AuthenticatedJadwalRouteImport.update({
+  id: '/jadwal',
+  path: '/jadwal',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedKartuSiswaRoute = AuthenticatedKartuSiswaRouteImport.update({
@@ -97,6 +103,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/guru': typeof AuthenticatedGuruRoute
+  '/jadwal': typeof AuthenticatedJadwalRoute
   '/kartu-siswa': typeof AuthenticatedKartuSiswaRoute
   '/kelas': typeof AuthenticatedKelasRoute
   '/mata-pelajaran': typeof AuthenticatedMataPelajaranRoute
@@ -111,6 +118,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/guru': typeof AuthenticatedGuruRoute
+  '/jadwal': typeof AuthenticatedJadwalRoute
   '/kartu-siswa': typeof AuthenticatedKartuSiswaRoute
   '/kelas': typeof AuthenticatedKelasRoute
   '/mata-pelajaran': typeof AuthenticatedMataPelajaranRoute
@@ -127,6 +135,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/guru': typeof AuthenticatedGuruRoute
+  '/_authenticated/jadwal': typeof AuthenticatedJadwalRoute
   '/_authenticated/kartu-siswa': typeof AuthenticatedKartuSiswaRoute
   '/_authenticated/kelas': typeof AuthenticatedKelasRoute
   '/_authenticated/mata-pelajaran': typeof AuthenticatedMataPelajaranRoute
@@ -143,6 +152,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/guru'
+    | '/jadwal'
     | '/kartu-siswa'
     | '/kelas'
     | '/mata-pelajaran'
@@ -157,6 +167,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/dashboard'
     | '/guru'
+    | '/jadwal'
     | '/kartu-siswa'
     | '/kelas'
     | '/mata-pelajaran'
@@ -172,6 +183,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/_authenticated/dashboard'
     | '/_authenticated/guru'
+    | '/_authenticated/jadwal'
     | '/_authenticated/kartu-siswa'
     | '/_authenticated/kelas'
     | '/_authenticated/mata-pelajaran'
@@ -223,6 +235,13 @@ declare module '@tanstack/react-router' {
       path: '/guru'
       fullPath: '/guru'
       preLoaderRoute: typeof AuthenticatedGuruRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/jadwal': {
+      id: '/_authenticated/jadwal'
+      path: '/jadwal'
+      fullPath: '/jadwal'
+      preLoaderRoute: typeof AuthenticatedJadwalRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/kartu-siswa': {
@@ -287,6 +306,7 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedGuruRoute: typeof AuthenticatedGuruRoute
+  AuthenticatedJadwalRoute: typeof AuthenticatedJadwalRoute
   AuthenticatedKartuSiswaRoute: typeof AuthenticatedKartuSiswaRoute
   AuthenticatedKelasRoute: typeof AuthenticatedKelasRoute
   AuthenticatedMataPelajaranRoute: typeof AuthenticatedMataPelajaranRoute
@@ -300,6 +320,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedGuruRoute: AuthenticatedGuruRoute,
+  AuthenticatedJadwalRoute: AuthenticatedJadwalRoute,
   AuthenticatedKartuSiswaRoute: AuthenticatedKartuSiswaRoute,
   AuthenticatedKelasRoute: AuthenticatedKelasRoute,
   AuthenticatedMataPelajaranRoute: AuthenticatedMataPelajaranRoute,
