@@ -1,8 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { conflicts, generateSchedule, type Lesson } from "@/lib/schedule";
+import { conflicts, generateSchedule, personalLessons, type Lesson } from "@/lib/schedule";
 const base: Lesson = { id: "a", academic_year_id: "2026-ganjil", class_id: "7A", day: 1, period: 1, subject_id: "mtk", teacher_id: "guru-1", room: "Ruang 1" };
 const candidate = (changes: Partial<Lesson>): Lesson => ({ ...base, id: "b", class_id: "7B", teacher_id: "guru-2", room: "Ruang 2", ...changes });
 describe("jadwal pelajaran", () => {
+  it("guru melihat hanya jadwal mengajarnya", () => {
+    expect(personalLessons([base, candidate({})], "guru", ["guru-1"], ["7B"])).toEqual([base]);
+  });
+  it("siswa melihat hanya jadwal kelasnya", () => {
+    expect(personalLessons([base, candidate({})], "siswa", ["guru-1"], ["7B"])).toEqual([candidate({})]);
+    expect(personalLessons([base], "siswa", [], [])).toEqual([]);
+  });
+  it("admin dapat melihat semua jadwal", () => {
+    expect(personalLessons([base, candidate({})], "admin", [], [])).toHaveLength(2);
+  });
   it("memperingatkan guru yang sama pada hari dan jam ke yang sama", () => {
     expect(conflicts(candidate({ teacher_id: "guru-1" }), [base])).toContain("Guru sudah mengajar di jam ini");
     expect(conflicts(candidate({ teacher_id: "guru-1", period: 2 }), [base])).toEqual([]);

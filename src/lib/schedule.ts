@@ -48,3 +48,6 @@ export function scheduleError(error: { message: string; code?: string }) {
   if (error.code === "23505") return "Jadwal bentrok: guru, ruangan, atau kelas sudah digunakan pada hari dan jam yang sama. Muat ulang jadwal lalu pilih waktu lain.";
   return error.message;
 }
+export function personalLessons(rows: Lesson[], role: "admin" | "guru" | "siswa", teacherIds: string[], classIds: string[]) {
+  return rows.filter((row) => role === "admin" || (role === "guru" ? teacherIds.includes(row.teacher_id) : classIds.includes(row.class_id)));
+}

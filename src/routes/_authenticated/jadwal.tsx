@@ -7,7 +7,7 @@ import { useMe } from "@/hooks/use-me";
 import { ScheduleEditor, ScheduleSelect } from "@/components/schedule-editor";
 import { ScheduleAuto } from "@/components/schedule-auto";
 import { scheduleOptions } from "@/lib/schedule-data";
-import { DAYS, type Lesson } from "@/lib/schedule";
+import { DAYS, personalLessons, type Lesson } from "@/lib/schedule";
 
 export const Route = createFileRoute("/_authenticated/jadwal")({
   head: () => ({ meta: [
@@ -35,7 +35,7 @@ function Page() {
     ? data.lessons.some((l) => l.class_id === c.id && data.ownTeachers.includes(l.teacher_id))
     : data.ownClasses.includes(c.id));
   const classId = selectedClass || (teacher ? "all" : allowedClasses[0]?.id ?? "");
-  const lessons = data.lessons.filter((l) => l.academic_year_id === yearId && (classId === "all" || l.class_id === classId)).filter((l) => admin || (teacher ? data.ownTeachers.includes(l.teacher_id) : data.ownClasses.includes(l.class_id)));
+  const lessons = personalLessons(data.lessons, me.data?.role ?? "siswa", data.ownTeachers, data.ownClasses).filter((l) => l.academic_year_id === yearId && (classId === "all" || l.class_id === classId));
   const title = teacher ? "Jadwal Mengajar" : "Jadwal Pelajaran";
   const periodCount = Math.max(8, ...lessons.map((l) => l.period));
   const periods = Array.from({ length: periodCount }, (_, i) => i + 1);

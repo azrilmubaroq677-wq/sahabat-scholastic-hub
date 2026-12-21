@@ -23,6 +23,7 @@ const GENDER: Option[] = [{ value: "L", label: "Laki-laki" }, { value: "P", labe
 
 function Page() {
   const subjects = useOptions("subjects", (r) => String(r["name"]), "name");
+  const accounts = useOptions("profiles", (r) => `${String(r["full_name"] || "Pengguna")} · ${String(r["email"] || "")}`, "full_name");
   const opts = subjects.data ?? [];
   return (
     <AdminOnly>
@@ -49,6 +50,7 @@ function Page() {
           { name: "gender", label: "Jenis Kelamin", type: "select", options: GENDER, required: true },
           { name: "phone", label: "Kontak" },
           { name: "subject_ids", label: "Mata Pelajaran", type: "multiselect", options: opts },
+          { name: "user_id", label: "Akun pengguna", type: "select", options: accounts.data ?? [] },
         ]}
       />
     </AdminOnly>

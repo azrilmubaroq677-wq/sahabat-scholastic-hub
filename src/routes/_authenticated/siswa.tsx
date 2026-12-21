@@ -23,6 +23,7 @@ const GENDER: Option[] = [{ value: "L", label: "Laki-laki" }, { value: "P", labe
 
 function Page() {
   const classes = useOptions("classes", (r) => String(r["name"]), "name");
+  const accounts = useOptions("profiles", (r) => `${String(r["full_name"] || "Pengguna")} · ${String(r["email"] || "")}`, "full_name");
   const opts = classes.data ?? [];
   const className = (id: unknown) => opts.find((o) => o.value === id)?.label ?? "-";
   return (
@@ -50,6 +51,7 @@ function Page() {
           { name: "birth_date", label: "Tanggal Lahir", type: "date" },
           { name: "parent_name", label: "Nama Orang Tua" },
           { name: "phone", label: "Kontak", placeholder: "08xxxxxxxxxx" },
+          { name: "user_id", label: "Akun pengguna", type: "select", options: accounts.data ?? [] },
         ]}
       />
     </AdminOnly>
