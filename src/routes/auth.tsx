@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { PasswordInput } from "@/components/password-input";
 
 export const Route = createFileRoute("/auth")({
   head: () => ({
@@ -121,7 +122,7 @@ function AuthPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="password">Kata sandi</Label>
-                  <Input id="password" name="password" type="password" required />
+                  <PasswordInput id="password" name="password" required />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading && <Loader2 className="animate-spin" />} Masuk
@@ -140,7 +141,7 @@ function AuthPage() {
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="r-password">Kata sandi (min. 8 karakter)</Label>
-                  <Input id="r-password" name="password" type="password" required />
+                  <PasswordInput id="r-password" name="password" required />
                 </div>
                 <Button type="submit" className="w-full" disabled={loading}>
                   {loading && <Loader2 className="animate-spin" />} Daftar
