@@ -29,6 +29,13 @@
       "when": 1797843517556,
       "tag": "0003_remove_redundant_schedule_support_indexes",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797910964706,
+      "tag": "0004_restrict_teacher_and_class_reads",
+      "breakpoints": true
     }
   ]
 }

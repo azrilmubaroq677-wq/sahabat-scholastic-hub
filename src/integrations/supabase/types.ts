@@ -356,6 +356,13 @@ export type Database = {
         }
         Returns: boolean
       }
+      schedule_teacher_names: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          full_name: string
+          id: string
+        }[]
+      }
     }
     Enums: {
       app_role: "admin" | "guru" | "siswa"
